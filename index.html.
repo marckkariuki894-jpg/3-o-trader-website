@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.O Trader | Forex Academy</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080b10;
+  color: white;
+}
+header {
+  padding: 24px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+.logo { color: #d4ad57; font-size: 23px; font-weight: bold; }
+nav a { color: white; margin-left: 20px; text-decoration: none; }
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+}
+.hero h1 { font-size: 48px; margin-bottom: 15px; }
+.gold { color: #d4ad57; }
+.hero p { color: #aaa; font-size: 18px; line-height: 1.7; }
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  margin: 12px 5px;
+  background: #d4ad57;
+  color: #080b10;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+section { padding: 55px 8%; text-align: center; }
+section h2 { color: #d4ad57; }
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.card {
+  background: #121923;
+  border: 1px solid #26303b;
+  padding: 28px;
+  border-radius: 9px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 320px;
+}
+.card p { color: #aaa; line-height: 1.6; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  border-top: 1px solid #222;
+}
+@media(max-width:600px) {
+  .hero h1 { font-size: 34px; }
+  nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">3.O TRADER</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#community">Community</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>TRADE WITH <span class="gold">PURPOSE.</span></h1>
+  <p>We don't follow candles. We follow liquidity.</p>
+  <p>Learn Smart Money Concepts, market structure and professional trading strategies.</p>
+  <a class="btn" href="https://t.me/+Qnxa00qyhYUyMTk0">Join Community</a>
+</div>
+
+<section id="about">
+  <h2>ABOUT 3.O TRADER</h2>
+  <p>Our focus is understanding the market through liquidity, structure and confirmation.</p>
+  <p>Location → Liquidity → Confirmation → Execution.</p>
+</section>
+
+<section id="education">
+  <h2>WHAT WE TEACH</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Smart Money Concepts</h3>
+      <p>Understand market structure, BOS, CHoCH and liquidity sweeps.</p>
+    </div>
+    <div class="card">
+      <h3>Forex & Gold</h3>
+      <p>Learn market analysis and trading setups.</p>
+    </div>
+    <div class="card">
+      <h3>Crypto</h3>
+      <p>Explore Bitcoin and Ethereum market opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <h2>JOIN OUR TRADING COMMUNITY</h2>
+  <p>Learn, study the markets and improve your trading skills.</p>
+  <a class="btn" href="https://t.me/GTSVIPTRADERS">Join VIP</a>
+</section>
+
+<footer>
+  © 2026 3.O Trader | GTSPRIME30 Forex Academy
+</footer>
+
+</body>
+</html>
