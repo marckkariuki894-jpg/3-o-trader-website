@@ -1,0 +1,52 @@
+
+ //@version=6
+strategy("3.O Trader - Liquidity Hunter V1",
+     overlay=true,
+     initial_capital=10000,
+     default_qty_type=strategy.percent_of_equity,
+     default_qty_value=1)
+
+// Inputs
+lookback = input.int(20, "Liquidity Lookback")
+rr = input.float(2.0, "Risk Reward", minval=1.0)
+emaLength = input.int(50, "Trend EMA Length")
+
+// Trend
+ema = ta.ema(close, emaLength)
+plot(ema, "Trend EMA", color=color.orange)
+
+// Liquidity levels
+highLevel = ta.highest(high[1], lookback)
+lowLevel = ta.lowest(low[1], lookback)
+
+// Liquidity sweeps
+sweepHigh = high > highLevel and close < highLevel
+sweepLow = low < lowLevel and close > lowLevel
+
+// Confirmation
+buySignal = sweepLow and close > ema
+sellSignal = sweepHigh and close < ema
+
+// Stop loss and take profit
+if buySignal and strategy.position_size == 0
+    sl = low
+    risk = close - sl
+    if risk > syminfo.mintick
+        strategy.entry("BUY", strategy.long)
+        strategy.exit("BUY EXIT", "BUY", stop=sl, limit=close + risk * rr)
+
+if sellSignal and strategy.position_size == 0
+    sl = high
+    risk = sl - close
+    if risk > syminfo.mintick
+        strategy.entry("SELL", strategy.short)
+        strategy.exit("SELL EXIT", "SELL", stop=sl, limit=close - risk * rr)
+
+// Signals
+plotshape(buySignal, title="BUY", style=shape.labelup,
+     location=location.belowbar, color=color.green,
+     text="BUY", textcolor=color.white)
+
+plotshape(sellSignal, title="SELL", style=shape.labeldown,
+     location=location.abovebar, color=color.red,
+     text="SELL", textcolor=color.white)
